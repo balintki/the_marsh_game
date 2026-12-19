@@ -1,0 +1,32 @@
+[project]
+name = "the-marsh-game"
+version = "0.1.0"
+description = "The Marsh (Mocsár): a hierarchical card game for the command line and the browser"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+web = [
+    "fastapi>=0.115",
+    "flet[web]>=1.1,<2",
+    "pydantic>=2.7",
+    "uvicorn>=0.30",
+    "websockets>=14",
+]
+
+[project.scripts]
+the-marsh-game = "the_marsh_game:main"
+the-marsh-server = "the_marsh_game.server.app:main"
+the-marsh-web = "the_marsh_game.web.app:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["httpx>=0.27", "pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
